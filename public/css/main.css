@@ -242,3 +242,126 @@ margin: 5px auto;
   margin-top: 10px;
   margin-bottom: 10px;
 }
+.ac-float-btn {
+  position: fixed;
+  z-index: 1200;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.ac-vault-btn {
+  bottom: 20px;
+  right: 20px;
+}
+
+.ac-announce-btn {
+  bottom: 20px;
+  left: 20px;
+  width: auto;
+  border-radius: 10px;
+  font-size: 18px;
+  padding: 12px 16px;
+}
+
+.ac-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.ac-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ac-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: min(420px, calc(100vw - 40px));
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  z-index: 1201;
+  opacity: 0;
+  pointer-events: none;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.ac-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ac-modal p {
+  font-size: 14px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+#ac-vault-code,
+#ac-announcement-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+#ac-announcement-input {
+  min-height: 110px;
+  background: #111;
+  color: white;
+  border-radius: 5px;
+  border: none;
+  font-size: 16px;
+  padding: 10px 14px;
+  resize: vertical;
+}
+
+.ac-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#ac-vault-feedback,
+#ac-announcement-feedback {
+  min-height: 16px;
+  font-size: 13px;
+  color: var(--accent);
+  margin-top: 8px;
+}
+
+.ac-announcement-banner {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-120%);
+  background: #666;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 1400;
+  max-width: calc(100vw - 40px);
+  word-break: break-word;
+  transition: transform 0.25s ease;
+}
+
+.ac-announcement-banner.open {
+  transform: translateX(-50%) translateY(0);
+}
