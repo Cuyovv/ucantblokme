@@ -10,6 +10,29 @@ const publicPath = fileURLToPath(new URL("./public/", import.meta.url));
 
 const bare = createBareServer("/bare/");
 const app = express();
+let latestAnnouncement = null;
+
+app.use(express.json());
+
+app.get('/api/announcement', (req, res) => {
+  res.json({ announcement: latestAnnouncement });
+});
+
+app.post('/api/announcement', (req, res) => {
+  const message = req.body?.message;
+
+  if (typeof message !== 'string' || !message.trim()) {
+    return res.status(400).json({ error: 'Message is required.' });
+  }
+
+  latestAnnouncement = {
+    id: Date.now(),
+    message: message.trim(),
+    createdAt: new Date().toISOString()
+  };
+
+  return res.status(201).json({ announcement: latestAnnouncement });
+});
 
 app.use(express.static(publicPath));
 app.use("/uv/", express.static(uvPath));
